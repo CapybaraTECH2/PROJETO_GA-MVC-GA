@@ -1,0 +1,50 @@
+{% extends "base.html.twig" %}
+
+{% block main %}
+  
+    <h1>Listar Turmas</h1>
+            <a href="/turma/cadastro" class="btn btn-success mb-3">Nova Turma</a>
+
+
+{% if turmas|length == 0 %}
+    <div class="alert alert-info">
+        Nenhuma turma cadastrada.
+    </div>
+{% else %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                       
+                      
+                        
+                        <th>Curso</th>
+                        <th>Disciplina</th>
+                        <th>Semestre</th>
+                        <th>Sigla</th>
+                        <th>Sala</th>
+                        <th>Dias de Aulas</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for turma in turmas %}
+                        <tr>
+                            
+                            
+                            <td>{{ turma.curso_nome }}</td>
+                            <td>{{ turma.disciplina_nome }}</td>
+                            <td>{{ turma.semestre }}/{{ turma.periodo }}</td>
+                            <td>{{ turma.sigla }}</td>
+                            <td>{{ turma.sala }}</td>
+                            <td>{{ turma.dias_aulas }}</td>
+                            <td>
+                                <a href="/turma/atualizar/{{ turma.id }}" class="btn btn-primary">Editar</a>
+                <a href="/turma/excluir/{{ turma.id }}" class="btn btn-danger">Excluir</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+{% endif %}
+{% endblock %}

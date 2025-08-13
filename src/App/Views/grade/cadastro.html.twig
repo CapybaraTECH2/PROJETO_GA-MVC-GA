@@ -1,0 +1,100 @@
+{% extends "base.html.twig" %}
+
+{% block main %}
+
+<h1>cadastro Grade</h1>
+
+<form action="/grade/save" method="post">
+
+      <div class="row">
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="ano" class="form-label">Ano</label>
+          <input type="text" class="form-control" name="ano" id="ano" placeholder="Digite o ano">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="modalidade" class="form-label">Modalidade</label>
+          <input type="text" class="form-control" name="modalidade" id="modalidade" placeholder="digita a modalidade">
+        </div>
+
+      <div class="mb-1col-sm-12 col-md-3">
+          <label for="curso" class="form-label">Curso</label>
+          <select class="form-select" name="cursos_id" id="curso">
+            <option value="">Selecione um Curso</option>
+            {% for curso in cursos %}
+              <option value="{{ curso.id }}">{{ curso.nome }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-1 col-md-3">
+          <label for="periodicidade_ingresso" class="form-label">Periodicidade de Ingresso</label>
+          <input type="text" class="form-control" name="periodicidade_ingresso" id="periodicidade_ingresso" placeholder=" Ingresso">
+        </div>
+
+
+         <div class="mb-1 col-sm-12 col-md-6">
+          <label for="floatingInputValue">Turno
+            <span class="input-group-text" name="turno" id="turno">
+
+
+
+              <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                <input type="radio" class="btn-check" {{ grade.turno == "matutino" ? "" : "" }} name="turno" value="matutino" id="matutino" autocomplete="off">
+                <label class="btn btn-outline-primary" for="matutino">Matutino</label>
+
+                <input type="radio" class="btn-check" {{ grade.turno == "vespertino" ? "" : "" }} name="turno" value="vespertino" id="vespertino" autocomplete="off">
+                <label class="btn btn-outline-primary" for="vespertino">Vespertino</label>
+
+                <input type="radio" class="btn-check" {{ grade.turno == "noturno" ? "" : "" }} name="turno" value="noturno"  id="noturno" autocomplete="off">
+                <label class="btn btn-outline-primary" for="noturno">Noturno</label>
+
+                <input type="radio" class="btn-check" {{ grade.turno == "integral" ? "" : "" }} name="turno" value="integral"  id="integral" autocomplete="off">
+                <label class="btn btn-outline-primary" for="integral">Integral</label>
+              </div>
+
+
+
+            </span>
+          </label>
+        </div>
+
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="ch_presencial" class="form-label">Carga Horária Presencial</label>
+          <input type="number" class="form-control" name="ch_presencial" id="ch_presencial"
+            placeholder="Informe a carga Horária Presencial">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="ch_distancia" class="form-label">Carga Horária a Distância</label>
+          <input type="number" class="form-control" name="ch_distancia" id="ch_distancia"
+            placeholder="Informe a carga Horária a Distância">
+        </div>
+
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="duracaominima" class="form-label">Duração Minima</label>
+          <input type="number" class="form-control" name"duracao_minima" id="duracao_minima" placeholder="Informe a Duração Minima">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="duracao_maxima" class="form-label">Duração Maxima</label>
+          <input type="number" class="form-control" name="duracao_maxima" id="duracao_maxima" placeholder="Informe a Duração Maxima">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-6 .col-md-6">
+          <label for="vagas_ofertadas" class="form-label">Vagas Ofertadas</label>
+          <input type="text" class="form-control" name="vagas_ofertadas" id="vagas_ofertadas" placeholder="Digite a quantideade de vagas ofertadas">
+        </div>
+
+        <div class="mb-1 col-sm-12">
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+        </div>
+
+
+      </div>
+    </form>
+
+{% endblock %}
