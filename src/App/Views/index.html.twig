@@ -1,0 +1,53 @@
+{% extends "base.html.twig"  %}
+
+{% block main %}
+
+    <h1>Gestão Acadêmica</h1>
+
+    {% if turmas|length == 0 %}
+    <div class="alert alert-info">
+        Nenhuma turma cadastrada.
+    </div>
+    {% else %}
+
+    <table border="3" class="table table-striped border-primary table-dark ">
+
+      <thead>
+        <tr>
+          <th scope="col">Ano</th>
+          <th scope="col">Sigla</th>
+          <th scope="col">Componente</th>
+          <th scope="col">Aulas</th>
+          <th scope="col">CH</th>
+          <th scope="col">Grade</th>
+          <th scope="col">Semestre</th>
+          <th scope="col">Docente</th>
+        
+        </tr>
+      </thead>
+
+      <Tbody>
+
+  {% for turma in turmas %}
+
+        <tr>
+          <td>{{ turma.periodo }}</td>
+          <td>{{ turma.sigla}}</td>
+          <td>{{turma.disciplina_nome}}</td>
+          <td>{{turma.dias_aulas}}</td>
+         <td>{{ turma.carga_horaria_semanal}}</td>
+          <td>{{ turma.grade_nome }}</td>
+          <td>{{turma.semestre}}</td>
+          <td>{{ turma.professores_nome}}</td>
+         
+        </tr>
+        {% endfor %}
+      </Tbody>
+
+    </table>
+   {% endif %}
+    </div>
+
+
+{% endblock %}
+

@@ -1,0 +1,67 @@
+{% extends "base.html.twig" %}
+
+{% block main %}
+
+
+    <h1>Atualização da Disciplinas</h1>
+
+   <form action="/disciplina/update/{{ disciplina.id }}"  method="post">
+
+      <div class="row">
+
+        <div class="mb-1 col-sm-12 col-md-6">
+          <label for="nome" class="form-label">Nome da Disciplina</label>
+          <input type="text" class="form-control" name="nome" value="{{disciplina.nome}}" id="nome" placeholder="Informe nome da Disciplina">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="Periodo" class="form-label">Período</label>
+          <input type="number" class="form-control" name="periodo" value="{{disciplina.periodo}}" id="Período" placeholder="Informe ó Período">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="cargaHorariatotal" class="form-label">Carga Horária Total</label>
+          <input type="number" class="form-control" name=" carga_horaria_total" value="{{disciplina.carga_horaria_total}}" id="cargaHorariatotal" placeholder="Informe a carga horária total">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="cargaHorariasemanal" class="form-label">Carga Horária Semanal</label>
+          <input type="number" class="form-control" name="carga_horaria_semanal" value="{{disciplina.carga_horaria_semanal}}" id="cargaHorariasemanal" placeholder="Informe a carga Horária semanal">
+        </div>
+
+        <div class="mb-1 col-sm-12 col-md-3">
+          <label for="sigla" class="form-label">Sigla</label>
+          <input type="text" type="number" class="form-control" name="sigla" value="{{disciplina.sigla}}" id="sigla" placeholder=" Informe a Sigla de Disciplina">
+        </div>
+
+        <div class="mb-1col-sm-12 col-md-3">
+          <label for="Grade" class="form-label">Grade</label>
+          <select class="form-select" name="grade_id" id="Grade">
+            <option value="">Selecione uma Grade</option>
+            {% for grade in grades %}
+              <option {{ grade.id == disciplina.grade_id ? 'selected' : '' }}
+               value="{{ grade.id }}">{{ grade.curso_nome }} - {{ grade.ano }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+          <div class="mb-1 col-sm-12">
+            <label for="Bibliografiabasica" class="form-label">Bibliografia Básica</label>
+            <textarea class="form-control" name="bibliografia_basica"  id="Bibliografiabasica" placeholder="Informe à bibliografia básica">{{ disciplina.bibliografia_basica }}</textarea>
+          </div>
+
+          <div class="mb-1 col-sm-12">
+            <label for="BibliografiaComplementar" class="form-label">Bibliografia Complementar</label>
+            <textarea class="form-control" name="bibliografia_complementar" id="BibliografiaComplementar" placeholder="Informe à bibliografia complementar">{{ disciplina.bibliografia_complementar }}</textarea>
+          </div>
+          
+          <div class="mb-1 col-sm-12 ">
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+    </div>
+
+
+        </div>
+    </form>
+
+
+{% endblock %}
